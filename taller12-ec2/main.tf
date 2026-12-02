@@ -53,15 +53,15 @@ resource "aws_vpc_security_group_ingress_rule" "regla_efs" {
 }
 
 #Declaracion de los recursos de AWS
-# resource "aws_instance" "mi_instancia_efs" {
-#   ami             = var.ami_id                                     #ID de la imagen de Amazon Linux 2
-#   instance_type   = var.tipo_instancia                             #Tipo de instancia
-#   key_name        = var.nombre_llave                               #Nombre de la clave SSH para acceder a la instancia
-#   security_groups = aws_security_group.mi_sg_efs_instancias_14.name #Asociamos el security group creado anteriormente a la instancia
-#   count           = var.cantidad_instancias                        #Cantidad de instancias a crear
-#   tags = {
-#     Name = "Mi intancia efs ${count.index + 1}" #Etiqueta para identificar la instancia
-#   }
-#   vpc_security_group_ids = aws_security_group.mi_sg_efs_instancias_14.id #Asociamos el security group creado anteriormente a la instancia
-# }
+resource "aws_instance" "mi_instancia_efs" {
+  ami             = var.ami_id                                      #ID de la imagen de Amazon Linux 2
+  instance_type   = var.tipo_instancia                              #Tipo de instancia
+  key_name        = var.nombre_llave                                #Nombre de la clave SSH para acceder a la instancia
+  security_groups = aws_security_group.mi_sg_efs_instancias_14.name #Asociamos el security group creado anteriormente a la instancia
+  count           = var.cantidad_instancias                         #Cantidad de instancias a crear
+  tags = {
+    Name = "Mi intancia efs ${count.index + 1}" #Etiqueta para identificar la instancia
+  }
+  vpc_security_group_ids = aws_security_group.mi_sg_efs_instancias_14.id #Asociamos el security group creado anteriormente a la instancia
+}
 
