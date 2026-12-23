@@ -7,7 +7,7 @@ provider "aws" {
 resource "aws_security_group" "mi-sg-rds" {
  name        = "mi-security-group-rds"
  description = "Security Group PostgreSQL"
- vpc_id      = "vpc-0c2f784562003c0df"
+ vpc_id      = "vpc-0ff958f5305f6ce97"
  tags = {
    Name = "SG-RDS"
  }
@@ -26,12 +26,12 @@ resource "aws_vpc_security_group_ingress_rule" "postgresql" {
 resource "aws_db_subnet_group" "mi-subnet-group" {
  name = "mi-subnet-group-rds"
  subnet_ids = [
-   "subnet-012b268b7b9205624",
-"subnet-0021c7eafe22041c4",
-"subnet-02537d7a78a742b33",
-"subnet-06630085bb443dba9",
-"subnet-01b7e89472c618337",
-"subnet-0757fa4589c3af9ac",
+   "subnet-000f5ef9c6defb9df",
+"subnet-029b62e2a094d9b5b",
+"subnet-00d0ff9ffe03797e1",
+"subnet-0d98324494bc645c9",
+"subnet-06482b335632302d7",
+"subnet-0db12845c92ff379b",
  ]
  tags = {
    Name = "Mi-Subnet-Group-RDS"
