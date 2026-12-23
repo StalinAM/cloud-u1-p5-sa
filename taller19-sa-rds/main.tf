@@ -76,3 +76,8 @@ aws_security_group.mi-sg-rds.id
    Name = "Mi-Cluster-PostgreSQL"
  }
 }
+
+resource "aws_db_cluster_snapshot" "mi-backup" {
+  db_cluster_identifier = aws_rds_cluster.mi-cluster.id
+  db_cluster_snapshot_identifier = "mi-snapshot-22122027"
+}
